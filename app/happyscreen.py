@@ -155,9 +155,11 @@ class HappyScreen:
             if e.code != 404:
                 raise
             self.note = "Update api-server on the printer." if on else ""
-        self.placed = on
         if self.note:
             self.log("touchscreen: " + self.note)
+        if on and "has its own" in self.note:       # while the one of the printer is being replaced by this: again in a minute
+            return False
+        self.placed = on
         return self.now["on"] == on
 
     # ------------------------------------------------------------ the agent

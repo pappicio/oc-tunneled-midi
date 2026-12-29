@@ -1,7 +1,7 @@
 {
   "id": "oc-tunneled-midi",
   "name": "OC Tunneled MIDI",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OpenCreator MIDI for the SBC: MIDI files on the buzzer of the printer, from a web page, from macros, from HappyScreen or when a print ends, in tunneled and in SoC mode. In Python, nothing stays in memory on the printer. Page on port 8795.",
   "author": "pappicio",
   "homepage": "https://github.com/pappicio/oc-tunneled-midi",

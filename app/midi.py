@@ -27,7 +27,7 @@ import macros  # noqa: E402
 import midifile  # noqa: E402
 from printer import MoonError, OPENER, Printer, Refused, moon  # noqa: E402
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = int(os.environ.get("OC_MIDI_PORT") or 8795)
 DATA = os.environ.get("OC_MIDI_DATA") or os.path.expanduser("~/printer_data/oc_midi_data")

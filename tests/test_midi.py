@@ -81,7 +81,7 @@ class Api(http.server.BaseHTTPRequestHandler):
         if not CRE["up"]: return self.connection.close()
         if "/data/" in self.path: self.board[name] = b; return self.out({"success": True})
         CRE["cmds"].append((name, b))
-        if name == "oc-happyscreen": return self.out({"success": True, "stdout": "page"})
+        if name == "oc-happyscreen": return self.out({"success": True, "stdout": "The printer has its own oc-midi: its page is left alone." if CRE.pop("own", 0) else "page"})
         if CRE["old"]: return self.out({}, 404)
         cmd = [PLAYER] if name == "oc-midi-play" else [sys.executable, "-I", API + "/bridge/" + name]
         r = subprocess.run(cmd, input=b, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=PENV)
@@ -154,7 +154,8 @@ try:
     check("only from the page", call("stop", "", own=False)[0] == 403)
     # touchscreen
     got = call("screen")[1]; check("touchscreen: off, what can be ticked", not got["on"] and [x["id"] for x in got["parts"]] == ["stop"] + sorted(songs()))
-    call("screen", '{"on": true, "items": ["stop", "campane.mid"]}'); check("touchscreen: agent on the printer in SoC", wait(lambda: C["agent"] == 1) and ("oc-happyscreen", '{"install": "oc-midi"}') in CRE["cmds"])
+    CRE["own"] = 1; call("screen", '{"on": true, "items": ["stop", "campane.mid"]}'); check("touchscreen: agent on the printer in SoC", wait(lambda: C["agent"] == 1) and ("oc-happyscreen", '{"install": "oc-midi"}') in CRE["cmds"])
+    touch(C, "buttons"); check("touchscreen: page asked again after the printer's own is gone", wait(lambda: CRE["cmds"].count(("oc-happyscreen", '{"install": "oc-midi"}')) == 2), CRE["cmds"])
     b = touch(C, "buttons")["result"]; check("touchscreen: ticked ones", [i["id"] for i in b["items"]] == ["stop", "campane.mid"] and b["items"][1]["text"] == "Campane" and b["hidden"] == ["stop"] and b["line"]["text"] == "Tap a song", b)
     touch(C, "tap", id="campane.mid"); check("touchscreen: play", wait(lambda: touch(C, "state")["result"]["line"]["text"] == "Playing: Campane") and C["playing"] == "campane.mid"); touch(C, "tap", id="stop"); check("touchscreen: stop", wait(lambda: not C["playing"]))
     check("touchscreen: only the ticked ones", "error" in touch(C, "tap", id="avvio.mid"))
