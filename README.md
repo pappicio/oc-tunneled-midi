@@ -11,7 +11,7 @@ library only: nothing to compile, and nothing stays in memory on the printer.
 oc-plugin install https://github.com/pappicio/oc-tunneled-midi
 ```
 
-Page: `http://opencreatorsbc.local:8795/`, also in the menu of Mainsail. Italian / English.
+Page: `http://<SBC IP>:8795/`, also in the menu of Mainsail. Italian / English.
 
 - play and stop, with volume, speed, transposition and channel for each file; listen on the PC first
 - import, export, rename and delete MIDI files (format 0 and 1); **Clean for the buzzer** keeps only the melody
@@ -58,10 +58,10 @@ machines, and installs the missing ones:
 
 | Machine | Plugin | What it is for |
 |---|---|---|
-| Creator 5 | [opencreator-mdns](https://github.com/pappicio/opencreator-mdns) | the name `opencreatorsoc.local` |
 | Creator 5 | [api-server](https://github.com/pappicio/api-server) (**1.32.0 or later**) | the player and the copies on the printer |
 | SBC | [oc-tunneled-mode-monitor](https://github.com/pappicio/oc-tunneled-mode-monitor) (2.13.0 or later) | loads the macros on the SBC |
-| SBC | [oc-tunneled-mdns](https://github.com/pappicio/oc-tunneled-mdns) | the name `opencreatorsbc.local` |
+
+The two machines find each other with OpenCreator's own link ([oc-plugin link](https://opencreatorcfw.github.io/cfw/rpi-klipper/link/)): mDNS is not needed any more. The plugins opencreator-mdns and oc-tunneled-mdns are removed when all the plugins on both machines are up to date.
 
 - After `oc-plugin link` nothing asks for a password. Without the link the installer asks user, SSH port and password of the
   other machine; the password goes to `ssh` only and is not stored.
