@@ -5,7 +5,7 @@ PLUGIN_DIR="${OC_PLUGIN_DIR:-$PLUGIN_DIR}"
 PYTHON="$(command -v python3 || echo /usr/bin/python3)"
 DATA_DIR="$HOME/printer_data/oc_midi_data"
 CONFIG_DIR="${OC_CONFIG_DIR:-$HOME/printer_data/config}"
-MY_NAME=opencreatorsbc.local
+MY_NAME="$(ip -4 route get 192.0.2.1 2>/dev/null | sed -n 's/.* src \([0-9.]*\).*/\1/p' | head -n 1)"
 ICON="M12,3V13.55C11.41,13.21 10.73,13 10,13A4,4 0 1,0 14,17V7H18V3H12Z"
 export PYTHONDONTWRITEBYTECODE=1 OC_CONFIG_DIR="$CONFIG_DIR" OC_MIDI_DATA="$DATA_DIR"
 if ( : < /dev/tty > /dev/tty ) 2>/dev/null; then TTY=1; else TTY=0; fi
